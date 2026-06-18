@@ -2,11 +2,6 @@
 
 **An end-to-end, production-shaped machine-learning pipeline for customer-churn prediction — built to run anywhere with zero external infrastructure.**
 
-[![CI](https://github.com/OWNER/mlops-churn-pipeline/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Serving: FastAPI](https://img.shields.io/badge/serving-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
-
 </div>
 
 ---
