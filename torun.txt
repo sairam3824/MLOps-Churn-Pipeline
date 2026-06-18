@@ -1,0 +1,30 @@
+HOW TO RUN — MLOps Churn Pipeline
+=================================
+
+1. Install dependencies:
+       pip install -r requirements.txt
+
+2. Generate data and train (logs params/metrics to mlruns/runs.jsonl):
+       python3 src/generate_data.py
+       python3 src/train.py
+
+3. Run the test suite:
+       python3 -m unittest discover -s tests -v
+
+4. Run the data-drift monitor (PSI on train vs. live):
+       python3 src/drift.py
+
+5. Score a customer from the CLI:
+       python3 src/predict.py '{"tenure":2,"monthly_charges":99,"contract":0,"tech_support":0,"senior":1}'
+
+6. Serve the model with FastAPI:
+       uvicorn api.main:app --reload --port 8000
+   then:  curl -X POST localhost:8000/predict -H 'Content-Type: application/json' \
+            -d '{"tenure":2,"monthly_charges":99,"contract":0,"tech_support":0,"senior":1}'
+
+7. Or run the whole thing in Docker:
+       docker compose up --build
+
+CI runs steps 2-4 automatically on push (.github/workflows/ci.yml).
+
+Or just run everything locally:  ./run.sh
