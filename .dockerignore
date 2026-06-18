@@ -1,0 +1,19 @@
+# Keep the build context lean and avoid shipping host-generated artifacts.
+# The image regenerates data and trains the model at build time, so none of
+# these should be copied in (a stale model/data file could otherwise leak in).
+.git
+.github
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+venv/
+.venv/
+*.egg-info/
+
+# Regenerated inside the image by `generate_data.py` / `train.py`:
+data/*.csv
+models/*.joblib
+mlruns/
+reports/*.json
